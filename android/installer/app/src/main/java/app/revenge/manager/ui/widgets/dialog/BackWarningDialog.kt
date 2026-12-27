@@ -19,6 +19,10 @@ fun BackWarningDialog(
     onClose: () -> Unit
 ) {
     AlertDialog(
+        // Discord dialog: modal surface with white text
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        titleContentColor = MaterialTheme.colorScheme.onSurface,
+        textContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         onDismissRequest = onClose,
         confirmButton = {
             FilledTonalButton(

@@ -20,7 +20,7 @@ tap_desc() { local xy; xy=$(find_desc "$1"); [ -n "$xy" ] && adb shell input tap
 
 adb logcat -c
 adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null
-shot 01-home
+sleep 3; tap_desc "Later"; shot 01-home
 tap_desc "Open about"
 shot 02-settings
 tap_desc "Appearance"

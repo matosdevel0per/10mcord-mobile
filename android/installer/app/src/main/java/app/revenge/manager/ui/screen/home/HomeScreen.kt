@@ -34,6 +34,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -319,6 +320,15 @@ class HomeScreen : Screen {
                         shape = SegmentedButtonDefaults.itemShape(index, editions.size),
                         // The fill shows the choice; a checkmark would cut "10MCord Classic" short on a narrow phone
                         icon = {},
+                        // Discord: the chosen segment is Blurple, the other one is a gray outline
+                        colors = SegmentedButtonDefaults.colors(
+                            activeContainerColor = MaterialTheme.colorScheme.primary,
+                            activeContentColor = MaterialTheme.colorScheme.onPrimary,
+                            activeBorderColor = MaterialTheme.colorScheme.primary,
+                            inactiveContainerColor = Color.Transparent,
+                            inactiveContentColor = MaterialTheme.colorScheme.onSurface,
+                            inactiveBorderColor = MaterialTheme.colorScheme.outline
+                        ),
                         label = { Text(stringResource(label), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     )
                 }

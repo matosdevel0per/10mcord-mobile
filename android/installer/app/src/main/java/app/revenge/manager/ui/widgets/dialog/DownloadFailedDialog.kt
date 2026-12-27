@@ -1,6 +1,7 @@
 package app.revenge.manager.ui.widgets.dialog
 
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -14,6 +15,10 @@ fun DownloadFailedDialog(
     onDismiss: () -> Unit
 ) {
     AlertDialog(
+        // Discord dialog: modal surface with white text
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        titleContentColor = MaterialTheme.colorScheme.onSurface,
+        textContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         onDismissRequest = onDismiss,
         text = {
             Text(stringResource(R.string.msg_try_again))
