@@ -10,7 +10,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import android.graphics.Typeface
 import app.revenge.manager.R
+import java.io.File
 import androidx.compose.ui.unit.dp
 import app.revenge.manager.domain.manager.PreferenceManager
 import app.revenge.manager.domain.manager.Theme
@@ -55,17 +57,26 @@ private fun rememberAppFont(): FontFamily {
     val context = LocalContext.current
     return remember(context) {
         runCatching {
-            // Checked now, so a font this phone can't read falls back here instead of breaking the first text
-            fun load(id: Int, weight: FontWeight): Font {
-                val fd = context.resources.openRawResourceFd(id)?.parcelFileDescriptor ?: error("no font")
-                check(android.graphics.Typeface.Builder(fd.fileDescriptor).build() != null) { "font not loadable" }
-                return Font(fd, weight)
+            // Copied out of the APK to the cache first: some builds can't open font files straight from resources
+            fun file(name: String, id: Int): File {
+                val f = File(context.cacheDir, "ggsans_$name.ttf")
+                if (!f.exists() || f.length() == 0L) {
+                    context.resources.openRawResource(id).use { input ->
+                        f.outputStream().use { input.copyTo(it) }
+                    }
+                }
+                check(Typeface.createFromFile(f) != null) { "font not loadable" }
+                return f
             }
+            val regular = file("regular", R.raw.ggsans_regular)
+            val medium = file("medium", R.raw.ggsans_medium)
+            val semibold = file("semibold", R.raw.ggsans_semibold)
+            val bold = file("bold", R.raw.ggsans_bold)
             FontFamily(
-                load(R.font.ggsans_regular, FontWeight.Normal),
-                load(R.font.ggsans_medium, FontWeight.Medium),
-                load(R.font.ggsans_semibold, FontWeight.SemiBold),
-                load(R.font.ggsans_bold, FontWeight.Bold),
+                Font(regular, FontWeight.Normal),
+                Font(medium, FontWeight.Medium),
+                Font(semibold, FontWeight.SemiBold),
+                Font(bold, FontWeight.Bold),
             )
         }.onFailure { android.util.Log.w("GgSans", "falling back to the system font", it) }.getOrNull() ?: FontFamily.Default
     }

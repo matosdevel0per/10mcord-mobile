@@ -2,19 +2,11 @@ package app.revenge.manager.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import app.revenge.manager.R
 
-/** Discord's gg sans, the same face the Discord Android app uses. */
-val GgSans = FontFamily(
-    Font(R.font.ggsans_regular, FontWeight.Normal),
-    Font(R.font.ggsans_medium, FontWeight.Medium),
-    Font(R.font.ggsans_semibold, FontWeight.SemiBold),
-    Font(R.font.ggsans_bold, FontWeight.Bold),
-)
+// gg sans is loaded from res/raw at runtime in Theme.kt (see rememberAppFont)
 
 // Sizes follow Discord's Android text scale (text-sm 14, text-md 16, headings 20+).
 fun buildTypography(font: FontFamily): Typography = Typography(
@@ -35,5 +27,3 @@ fun buildTypography(font: FontFamily): Typography = Typography(
     labelSmall = TextStyle(fontFamily = font, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, lineHeight = 16.sp),
 )
 
-
-val Typography = buildTypography(GgSans)
