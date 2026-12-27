@@ -3,10 +3,10 @@ set -uo pipefail
 mkdir -p shots
 adb wait-for-device
 sleep 5
-pkg=$(aapt dump badging installer.apk | sed -n "s/package: name='\([^']*\)'.*/\1/p" 2>/dev/null || true)
-[ -n "$pkg" ] || pkg=$(unzip -p installer.apk AndroidManifest.xml >/dev/null; echo com.tenmcord.installer)
+pkg=com.tenmcord.installer
+APK=android/installer/installer.apk
 echo "package: $pkg"
-adb install -r -g installer.apk || exit 1
+adb install -r -g $APK || exit 1
 sleep 3
 
 shot() { sleep 3; adb exec-out screencap -p > "shots/$1.png"; }
