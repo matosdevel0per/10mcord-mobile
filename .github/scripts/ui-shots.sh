@@ -34,4 +34,4 @@ shot 05-about
 adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml > shots/last-ui.xml
-adb logcat -d > shots/logcat.txt
+adb logcat -d | grep GgSans > shots/font.txt; adb logcat -d > shots/logcat.txt

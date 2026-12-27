@@ -46,6 +46,7 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import app.revenge.manager.BuildConfig
 import app.revenge.manager.R
+import app.revenge.manager.ui.components.settings.SettingsHeader
 import app.revenge.manager.domain.manager.PreferenceManager
 import app.revenge.manager.ui.screen.libraries.LibrariesScreen
 import app.revenge.manager.ui.widgets.about.LinkItem
@@ -152,12 +153,7 @@ class AboutScreen : Screen {
 //                    UserEntry("Palm", "Lead developer", "palmdevs", isLarge = true)
 //                }
 
-                Text(
-                    text = stringResource(R.string.label_team),
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.padding(16.dp),
-                    color = MaterialTheme.colorScheme.primary
-                )
+                SettingsHeader(text = stringResource(R.string.label_team))
                 Box(
                     modifier = Modifier.padding(horizontal = 16.dp)
                 ) {
@@ -182,12 +178,7 @@ class AboutScreen : Screen {
                     }
                 }
 
-                Text(
-                    text = stringResource(R.string.label_special_thanks),
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.padding(16.dp),
-                    color = MaterialTheme.colorScheme.primary
-                )
+                SettingsHeader(text = stringResource(R.string.label_special_thanks))
                 Box(
                     modifier = Modifier.padding(horizontal = 16.dp)
                 ) {

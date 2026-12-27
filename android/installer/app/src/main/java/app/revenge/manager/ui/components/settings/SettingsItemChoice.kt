@@ -1,4 +1,11 @@
 package app.revenge.manager.ui.components.settings
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.FilledTonalButton
@@ -43,8 +50,17 @@ inline fun <reified E : Enum<E>> SettingsItemChoice(
                 onPrefChange(it)
             }
         )
-        FilledTonalButton(onClick = { opened.value = true }, enabled = !disabled) {
-            Text(choiceLabel)
-        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = choiceLabel,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
     }
 }

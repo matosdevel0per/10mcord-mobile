@@ -1,5 +1,7 @@
 package app.revenge.manager.ui.screen.settings
 
+import androidx.compose.material3.MaterialTheme
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
@@ -26,6 +28,7 @@ import cafe.adriel.voyager.koin.getScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import app.revenge.manager.R
+import app.revenge.manager.ui.components.settings.DiscordSettingsCard
 import app.revenge.manager.domain.manager.Mirror
 import app.revenge.manager.domain.manager.PreferenceManager
 import app.revenge.manager.ui.components.settings.SettingsButton
@@ -56,6 +59,7 @@ class AdvancedSettings: Screen {
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = DimenUtils.navBarPadding)
             ) {
+                DiscordSettingsCard {
                 SettingsItemChoice(
                     label = stringResource(R.string.settings_check_updates),
                     pref = prefs.updateDuration,
@@ -103,6 +107,7 @@ class AdvancedSettings: Screen {
                         viewModel.clearCache()
                     }
                 )
+                }
             }
         }
     }
@@ -115,6 +120,20 @@ class AdvancedSettings: Screen {
         val navigator = LocalNavigator.currentOrThrow
 
         LargeTopAppBar(
+
+            colors = TopAppBarDefaults.largeTopAppBarColors(
+
+                containerColor = MaterialTheme.colorScheme.background,
+
+                scrolledContainerColor = MaterialTheme.colorScheme.background,
+
+                titleContentColor = MaterialTheme.colorScheme.onBackground,
+
+                navigationIconContentColor = MaterialTheme.colorScheme.onBackground,
+
+                actionIconContentColor = MaterialTheme.colorScheme.onBackground
+
+            ),
             title = {
                 Text(stringResource(R.string.settings_advanced))
             },

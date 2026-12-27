@@ -67,6 +67,6 @@ private fun rememberAppFont(): FontFamily {
                 load(R.font.ggsans_semibold, FontWeight.SemiBold),
                 load(R.font.ggsans_bold, FontWeight.Bold),
             )
-        }.getOrNull() ?: FontFamily.Default
+        }.onFailure { android.util.Log.w("GgSans", "falling back to the system font", it) }.getOrNull() ?: FontFamily.Default
     }
 }

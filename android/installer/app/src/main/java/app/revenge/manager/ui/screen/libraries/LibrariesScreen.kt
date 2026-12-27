@@ -1,5 +1,7 @@
 package app.revenge.manager.ui.screen.libraries
 
+import androidx.compose.material3.MaterialTheme
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
@@ -66,6 +68,20 @@ class LibrariesScreen: Screen {
         val navigator = LocalNavigator.currentOrThrow
 
         LargeTopAppBar(
+
+            colors = TopAppBarDefaults.largeTopAppBarColors(
+
+                containerColor = MaterialTheme.colorScheme.background,
+
+                scrolledContainerColor = MaterialTheme.colorScheme.background,
+
+                titleContentColor = MaterialTheme.colorScheme.onBackground,
+
+                navigationIconContentColor = MaterialTheme.colorScheme.onBackground,
+
+                actionIconContentColor = MaterialTheme.colorScheme.onBackground
+
+            ),
             title = {
                 Text(stringResource(R.string.title_libraries))
             },

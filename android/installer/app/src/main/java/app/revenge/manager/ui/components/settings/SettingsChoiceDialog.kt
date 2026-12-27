@@ -5,7 +5,8 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Button
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -51,7 +52,10 @@ inline fun <reified E : Enum<E>> SettingsChoiceDialog(
                 ) { choice = it }
             },
             confirmButton = {
-                FilledTonalButton(onClick = { onChoice(choice) }) {
+                Button(
+                    onClick = { onChoice(choice) },
+                    shape = CircleShape
+                ) {
                     Text(text = stringResource(id = R.string.action_confirm))
                 }
             }

@@ -1,5 +1,7 @@
 package app.revenge.manager.ui.screen.settings
 
+import androidx.compose.material3.MaterialTheme
+
 import android.os.Build
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -27,6 +29,7 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import app.revenge.manager.R
+import app.revenge.manager.ui.components.settings.DiscordSettingsCard
 import app.revenge.manager.domain.manager.PreferenceManager
 import app.revenge.manager.ui.components.settings.SettingsSwitch
 import app.revenge.manager.ui.widgets.settings.ThemePicker
@@ -52,6 +55,7 @@ class AppearanceSettings: Screen {
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = DimenUtils.navBarPadding)
             ) {
+                DiscordSettingsCard {
                 ThemePicker(prefs = prefs)
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -65,6 +69,7 @@ class AppearanceSettings: Screen {
                     },
                     disabled = Build.VERSION.SDK_INT < Build.VERSION_CODES.S
                 )
+                }
             }
         }
     }
@@ -77,6 +82,20 @@ class AppearanceSettings: Screen {
         val navigator = LocalNavigator.currentOrThrow
 
         LargeTopAppBar(
+
+            colors = TopAppBarDefaults.largeTopAppBarColors(
+
+                containerColor = MaterialTheme.colorScheme.background,
+
+                scrolledContainerColor = MaterialTheme.colorScheme.background,
+
+                titleContentColor = MaterialTheme.colorScheme.onBackground,
+
+                navigationIconContentColor = MaterialTheme.colorScheme.onBackground,
+
+                actionIconContentColor = MaterialTheme.colorScheme.onBackground
+
+            ),
             title = {
                 Text(stringResource(R.string.settings_appearance))
             },

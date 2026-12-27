@@ -1,5 +1,7 @@
 package app.revenge.manager.ui.screen.settings
 
+import androidx.compose.material3.MaterialTheme
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
@@ -24,6 +26,7 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import app.revenge.manager.R
+import app.revenge.manager.ui.components.settings.DiscordSettingsCard
 import app.revenge.manager.domain.manager.PreferenceManager
 import app.revenge.manager.ui.components.settings.SettingsItemChoice
 import app.revenge.manager.ui.components.settings.SettingsSwitch
@@ -51,6 +54,7 @@ class CustomizationSettings: Screen {
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = DimenUtils.navBarPadding)
             ) {
+                DiscordSettingsCard {
                 SettingsTextField(
                     label = stringResource(R.string.settings_app_name),
                     pref = prefs.appName,
@@ -78,6 +82,7 @@ class CustomizationSettings: Screen {
                         prefs.channel = it
                     }
                 )
+                }
             }
         }
     }
@@ -90,6 +95,20 @@ class CustomizationSettings: Screen {
         val navigator = LocalNavigator.currentOrThrow
 
         LargeTopAppBar(
+
+            colors = TopAppBarDefaults.largeTopAppBarColors(
+
+                containerColor = MaterialTheme.colorScheme.background,
+
+                scrolledContainerColor = MaterialTheme.colorScheme.background,
+
+                titleContentColor = MaterialTheme.colorScheme.onBackground,
+
+                navigationIconContentColor = MaterialTheme.colorScheme.onBackground,
+
+                actionIconContentColor = MaterialTheme.colorScheme.onBackground
+
+            ),
             title = {
                 Text(stringResource(R.string.settings_customization))
             },
