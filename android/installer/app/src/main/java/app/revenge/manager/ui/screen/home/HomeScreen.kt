@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -35,6 +36,7 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -233,7 +235,8 @@ class HomeScreen : Screen {
                                 navigator.navigate(InstallerScreen(latestVersion!!, useInstalled))
                             },
                             enabled = latestVersion != null && (prefs.allowDowngrade || latestVersion >= (currentVersion ?: Constants.DUMMY_VERSION)),
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = CircleShape
                         ) {
                             val label = when {
                                 latestVersion == null -> R.string.msg_loading
@@ -360,7 +363,8 @@ class HomeScreen : Screen {
                 Button(
                     onClick = { viewModel.openOrGetClassicInstaller() },
                     enabled = !viewModel.isGettingClassic,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = CircleShape
                 ) {
                     Text(
                         text = stringResource(
@@ -428,8 +432,20 @@ class HomeScreen : Screen {
     @Composable
     @OptIn(ExperimentalMaterial3Api::class)
     private fun TitleBar() {
+        // Discord header: background matches the page, bold title, no shadow
         TopAppBar(
-            title = { Text(stringResource(R.string.app_name)) },
+            title = {
+                Text(
+                    stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.titleLarge
+                )
+            },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.background,
+                scrolledContainerColor = MaterialTheme.colorScheme.background,
+                titleContentColor = MaterialTheme.colorScheme.onBackground,
+                actionIconContentColor = MaterialTheme.colorScheme.onBackground
+            ),
             actions = { Actions() }
         )
     }

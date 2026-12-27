@@ -1,5 +1,7 @@
 package app.revenge.manager.ui.components.settings
 
+import androidx.compose.foundation.shape.CircleShape
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -21,7 +23,7 @@ fun SettingsButton(
             .fillMaxWidth()
             .padding(horizontal = 18.dp, vertical = 14.dp)
     ) {
-        Button(onClick, modifier = Modifier.fillMaxWidth()) {
+        Button(onClick, modifier = Modifier.fillMaxWidth(), shape = CircleShape) {
             Text(text = label)
         }
     }
